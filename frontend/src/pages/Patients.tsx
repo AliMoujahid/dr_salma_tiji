@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Plus, UserPlus, Heart, Trash2, Archive, UserCheck, Eye, Calendar, Download, FileSpreadsheet } from 'lucide-react';
+import { Search, Plus, UserPlus, Heart, Trash2, Archive, UserCheck, Eye, Calendar, Download } from 'lucide-react';
 import { Patient, ClinicConfig } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';

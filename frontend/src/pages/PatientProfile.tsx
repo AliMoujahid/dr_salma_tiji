@@ -56,8 +56,6 @@ import { DENTAL_CATEGORIES } from '../components/DentalActsManager';
 import { parseToothNumbers, getToothLabel } from '../utils/dentalUtils';
 import { getLocalAvatar } from '../utils/avatarUtils';
 import { EmptyCarnetModal } from '../components/EmptyCarnetModal';
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
 
 
 export const PatientProfile: React.FC = () => {
@@ -159,7 +157,6 @@ export const PatientProfile: React.FC = () => {
   const [showEmptyCarnetModal, setShowEmptyCarnetModal] = useState(false);
   const [isPrintingEmptyCarnet, setIsPrintingEmptyCarnet] = useState(false);
   const [carnetPreviewMode, setCarnetPreviewMode] = useState<'patient' | 'empty'>('patient');
-  const [isGeneratingCarnetPdf, setIsGeneratingCarnetPdf] = useState(false);
 
   const handlePrintCarnet = (isDownload = false) => {
     const originalTitle = document.title;
@@ -3430,15 +3427,10 @@ export const PatientProfile: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleDownloadCarnetPdf}
-                  disabled={isGeneratingCarnetPdf}
-                  className="flex items-center gap-1.5 px-3.5 py-2 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-md shadow-purple-600/20 transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold shadow-md shadow-purple-600/20 transition-all cursor-pointer"
                   title="Télécharger le fichier PDF directement"
                 >
-                  {isGeneratingCarnetPdf ? (
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  ) : (
-                    <Download className="w-4 h-4" />
-                  )}
+                  <Download className="w-4 h-4" />
                   <span>Télécharger PDF</span>
                 </button>
 
